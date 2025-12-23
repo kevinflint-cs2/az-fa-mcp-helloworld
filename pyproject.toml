@@ -1,0 +1,60 @@
+[tool.poetry]
+name = "az-fa-mcp-helloworld"
+version = "0.1.0"
+description = "Simple Azure Function App to Demonstrate Hosting MCP Accessible Functions"
+authors = ["Kevin Flint"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.13"
+azure-functions = ">=1.24.0,<2.0.0"
+
+[tool.poetry.group.dev.dependencies]
+ruff = ">=0.8.0"
+mypy = ">=1.13.0"
+pytest = ">=8.3.0"
+poethepoet = ">=0.29.0"
+
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poe.tasks]
+format = "ruff format ."
+lint-fix = "ruff check --fix ."
+lint = "ruff check ."
+typecheck = "mypy ."
+test = "pytest"
+check = ["format", "lint", "typecheck", "test"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = []
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
