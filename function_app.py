@@ -25,10 +25,10 @@ def http_trigger(req: func.HttpRequest) -> func.HttpResponse:
     if not name:
         try:
             req_body = req.get_json()
-        except ValueError:
+            if req_body:
+                name = req_body.get("name")
+        except (ValueError, UnicodeDecodeError):
             pass
-        else:
-            name = req_body.get("name")
 
     if name:
         return func.HttpResponse(

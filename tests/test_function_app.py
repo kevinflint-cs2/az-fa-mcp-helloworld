@@ -7,6 +7,8 @@ import azure.functions as func
 
 from function_app import http_trigger, timer_trigger
 
+UTF8_ENCODING = "utf-8"
+
 
 def test_http_trigger_with_name_param() -> None:
     """Test HTTP trigger with name parameter in query string."""
@@ -28,14 +30,14 @@ def test_http_trigger_with_name_body() -> None:
     req = func.HttpRequest(
         method="POST",
         url="/api/hello",
-        body=json.dumps({"name": "Functions"}).encode("utf-8"),
+        body=json.dumps({"name": "Functions"}).encode(UTF8_ENCODING),
         headers={"Content-Type": "application/json"},
     )
 
     response = http_trigger(req)
 
     assert response.status_code == 200
-    assert "Hello, Functions!" in response.get_body().decode()
+    assert "Hello, Functions!" in response.get_body().decode(UTF8_ENCODING)
 
 
 def test_http_trigger_without_name() -> None:
